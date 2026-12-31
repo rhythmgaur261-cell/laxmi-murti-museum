@@ -1,6 +1,6 @@
 # Laxmi Moorti Museum
 
-Website: https://rhythmgaur261-cell.github.io/laxmi-murti-museum/
+Website: https://laxmimoortimuseum.com/
 
 - `index.html`, `about/`, `sculpture/` ... : har page ka apna folder (English)
 - `hi/ gu/ mr/ bn/ ta/ te/` : wahi pages baaki 6 bhashaon me
