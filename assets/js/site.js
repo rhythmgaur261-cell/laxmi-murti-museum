@@ -127,7 +127,7 @@ const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, 
 		out.innerHTML = found.length ? found.map(p => `<a href="${esc(p.url)}"><img src="${esc(p.img)}" width="${+p.w}" height="${+p.h}" alt=""><b>${esc(p.name)}</b><span>${esc(p.sku)}</span></a>`).join('') : '<p>' + esc(T('Nothing matches yet. Try a deity, or an LMM number such as 22.')) + '</p>';
 	};
 	let tm; q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 140); });
-	$('[data-search-form]').addEventListener('submit', e => { if (C.static) { e.preventDefault(); run(); return; } e.preventDefault(); const u = new URL(e.target.action); u.searchParams.set('s', q.value); u.searchParams.set('post_type', 'product'); go(u.href); shut(d); });
+	$('[data-search-form]').addEventListener('submit', e => { if (C.static || C.still) { e.preventDefault(); run(); return; } e.preventDefault(); const u = new URL(e.target.action); u.searchParams.set('s', q.value); u.searchParams.set('post_type', 'product'); go(u.href); shut(d); });
 	$$('[data-open-search]').forEach(b => b.addEventListener('click', () => { open(d); q.focus(); index(); }));
 }
 
@@ -170,7 +170,7 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- forms ---------- */
-const F = { name: 'Name', phone: 'Phone', email: 'Email', city: 'City', company: 'Company', role: 'Role', need: 'First step', for: 'It is for', pieces: 'Sculptures', height: 'Height', date: 'Needed by', message: 'Message' };
+const F = { name: 'Name', phone: 'Phone', email: 'Email', city: 'City', company: 'Company', role: 'Role', need: 'First step', for: 'It is for', pieces: 'Sculptures', height: 'Height', date: 'Needed by', stone: 'Stone and finish', budget: 'Budget', message: 'Message' };
 const waText = f => 'Namaste, this is an enquiry from the website.\n' + Object.keys(F).map(k => f[k] && f[k].value.trim() ? `${F[k]}: ${f[k].value.trim()}` : '').filter(Boolean).join('\n');
 const waHref = t => C.wa + (C.wa.includes('?') ? '&' : '?') + 'text=' + encodeURIComponent(t);
 document.addEventListener('focusin', e => { const f = e.target.closest?.('form[data-enquiry]'); if (f && !f.dataset.t) f.dataset.t = Date.now(); });
@@ -189,7 +189,8 @@ document.addEventListener('submit', async e => {
 	if (f.email.value.trim() && !/^\S+@\S+\.\S{2,}$/.test(f.email.value.trim())) err.email = T('This email address looks incomplete.');
 	bad(err); note.className = 'form-note'; note.textContent = ''; if (Object.keys(err).length) return;
 	const wa = waHref(waText(f)), done = (h, p, l) => { const b = document.createElement('div'); b.className = 'done'; b.innerHTML = `<h3 class="form-note ok" tabindex="-1">${esc(h)}</h3><p>${esc(p)}</p><p><a class="link" target="_blank" rel="noopener" href="${esc(wa)}">${esc(l)}</a></p>`; f.hidden = true; f.dataset.done = 1; f.after(b); $('h3', b).focus(); };
-	if (C.static) { const last = ({"en": ["One step is left.", "Press the link below and send the message on WhatsApp. Only then does your enquiry reach us."], "hi": ["बस एक कदम बाकी है।", "नीचे के लिंक को दबाकर WhatsApp पर संदेश भेजें। तभी आपकी पूछताछ हम तक पहुँचेगी।"], "gu": ["બસ એક પગલું બાકી છે.", "નીચેની લિંક દબાવીને WhatsApp પર સંદેશ મોકલો. ત્યારે જ તમારી પૂછપરછ અમારા સુધી પહોંચશે."], "mr": ["फक्त एक पायरी बाकी आहे.", "खालील लिंक दाबून WhatsApp वर संदेश पाठवा. तेव्हाच तुमची चौकशी आमच्यापर्यंत पोहोचेल."], "bn": ["আর একটি ধাপ বাকি।", "নিচের লিঙ্কে চাপ দিয়ে WhatsApp-এ বার্তাটি পাঠান। তবেই আপনার জিজ্ঞাসা আমাদের কাছে পৌঁছাবে।"], "ta": ["இன்னும் ஒரு படி மட்டுமே உள்ளது.", "கீழே உள்ள இணைப்பை அழுத்தி WhatsApp-இல் செய்தியை அனுப்புங்கள். அப்போதுதான் உங்கள் விசாரணை எங்களை வந்தடையும்."], "te": ["ఇంకా ఒక్క అడుగు మిగిలి ఉంది.", "కింది లింక్‌ను నొక్కి WhatsApp‌లో సందేశం పంపండి. అప్పుడే మీ విచారణ మాకు చేరుతుంది."]})[C.lang || 'en']; done(last[0], last[1], T('Open the WhatsApp message')); return; }
+	if (C.static) { done(T('This is a preview, so nothing was sent.'), T('On the finished website this enquiry is saved in the admin and comes to your email. The WhatsApp message already works.'), T('Open the WhatsApp message')); return; }
+	if (C.still) { hit('form'); done(T('One step is left.'), T('Press the link below and send the message on WhatsApp. Only then does your enquiry reach us.'), T('Open the WhatsApp message')); return; } // a copy without a server says so
 	btn.disabled = true; note.textContent = T('Sending');
 	try {
 		const r = await fetch(f.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...Object.fromEntries(new FormData(f)), page: location.pathname, took: Math.round((Date.now() - (+f.dataset.t || Date.now())) / 1000) }) }), j = await r.json();
@@ -343,6 +344,7 @@ function fold(d) {
 /* filters answer at once when the whole collection is on the page */
 function shelf(sec) {
 	const grid = $('[data-grid]', sec), cards = $$('.card', grid), tabs = $$('[data-filter=deity]', sec), fin = $('[data-filter=finish]', sec), sort = $('[data-sort]', sec), S = { deity: '', finish: fin ? fin.value : '', sort: sort ? sort.value : 'menu_order' };
+	const asked = C.still && new URLSearchParams(location.search);
 	S.deity = tabs.find(t => t.getAttribute('aria-current') === 'true')?.dataset.value || '';
 	if (sec.dataset.all !== '1' || S.deity || S.finish) { $$('select', sec).forEach(x => x.addEventListener('change', () => { const u = new URL(x.form.action, location.href); if (S.deity) u.searchParams.set('deity', S.deity); new FormData(x.form).forEach((v, k) => v && u.searchParams.set(k, v)); C.static ? 0 : go(u.href); })); return; }
 	const name = c => $('.card-name', c).textContent, num = c => +c.dataset.sku.replace(/\D/g, ''), by = { menu_order: (a, b) => a.dataset.order - b.dataset.order, title: (a, b) => name(a).localeCompare(name(b)) || num(a) - num(b), sku: (a, b) => num(a) - num(b) };
@@ -357,6 +359,7 @@ function shelf(sec) {
 		if (!C.static) { const u = new URL(location.href); ['deity', 'finish'].forEach(k => S[k] ? u.searchParams.set(k, S[k]) : u.searchParams.delete(k)); history.replaceState(history.state, '', u); }
 	};
 	tabs.forEach(t => t.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (S.deity === t.dataset.value) return; S.deity = t.dataset.value; apply(); t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm ? 'auto' : 'smooth' }); }));
+	if (asked && (asked.get('deity') || asked.get('finish'))) { S.deity = asked.get('deity') || ''; if (fin && asked.get('finish')) S.finish = fin.value = asked.get('finish'); apply(); }
 	fin?.addEventListener('change', () => { S.finish = fin.value; apply(); }); sort?.addEventListener('change', () => { S.sort = sort.value; apply(); });
 }
 

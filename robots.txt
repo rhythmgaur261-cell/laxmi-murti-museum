@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rhythmgaur261-cell.github.io/laxmi-murti-museum/sitemap.xml

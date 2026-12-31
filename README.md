@@ -1,10 +1,12 @@
 # Laxmi Moorti Museum
 
-Laxmi Moorti Museum, Jaipur ki website: https://rhythmgaur261-cell.github.io/laxmi-murti-museum/
+Website: https://rhythmgaur261-cell.github.io/laxmi-murti-museum/
 
-- `index.html` : website ka pehla page
-- `pages.json`, `index.json`, `lang/` : baaki pages aur 7 bhashayein
-- `i/` : murti photos
-- `assets/` : design, music, fonts aur logo
+- `index.html`, `about/`, `sculpture/` ... : har page ka apna folder (English)
+- `hi/ gu/ mr/ bn/ ta/ te/` : wahi pages baaki 6 bhashaon me
+- `i/` : murti photos, `s/` : WhatsApp aur Google par share hone wali photos
+- `assets/` : design, animation, music, fonts, logo
+- `sitemap.xml`, `robots.txt` : Google ke liye
+- `tools/set-domain.py` : apna domain aane par saare links ek saath badalta hai
 
-Pehle wali website `purani-website` branch me rakhi hai.
+Branches: `backup-2026-12-31` (is badlav se pehle ki website), `purani-website` (28-29 Dec wali website).
