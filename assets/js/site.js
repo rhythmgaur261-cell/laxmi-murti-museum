@@ -23,7 +23,7 @@ window.LMMready = true;
 /* the words of this script in the language of the page; English is the original */
 const T = (t, ...a) => a.reduce((x, v) => x.replace(/%[sd]/, v), (C.t && C.t[t]) || t);
 const say = t => { const l = $('[data-live]'); l.textContent = ''; setTimeout(() => { l.textContent = t; }, 60); };
-const hit = k => { if (C.stats && C.rest && !C.static && navigator.sendBeacon) navigator.sendBeacon(C.rest + 'hit', new Blob([JSON.stringify({ k })], { type: 'application/json' })); };
+const hit = k => { window.lmmCount?.(k); if (C.stats && C.rest && !C.static && navigator.sendBeacon) navigator.sendBeacon(C.rest + 'hit', new Blob([JSON.stringify({ k })], { type: 'application/json' })); };
 
 /* ---------- sound: off until asked for ---------- */
 /* one plain audio player and nothing in between: the phone keeps a long buffer, so the music cannot break up while pictures move */
@@ -172,10 +172,10 @@ document.addEventListener('click', e => {
 /* ---------- forms ---------- */
 const F = { name: 'Name', phone: 'Phone', email: 'Email', city: 'City', company: 'Company', role: 'Role', need: 'First step', for: 'It is for', pieces: 'Sculptures', height: 'Height', date: 'Needed by', stone: 'Stone and finish', budget: 'Budget', message: 'Message' };
 const waText = f => 'Namaste, this is an enquiry from the website.\n' + Object.keys(F).map(k => f[k] && f[k].value.trim() ? `${F[k]}: ${f[k].value.trim()}` : '').filter(Boolean).join('\n');
+const waOpen = u => { const w = window.open(u, '_blank'); if (w) w.opener = null; else location.href = u; };
+document.addEventListener('click', e => { const a = e.target.closest?.('[data-wa-form]'); if (!a) return; e.preventDefault(); hit('lead'); waOpen(waHref(waText(a.closest('form')))); });
 const waHref = t => C.wa + (C.wa.includes('?') ? '&' : '?') + 'text=' + encodeURIComponent(t);
 document.addEventListener('focusin', e => { const f = e.target.closest?.('form[data-enquiry]'); if (f && !f.dataset.t) f.dataset.t = Date.now(); });
-document.addEventListener('pointerdown', e => { const a = e.target.closest?.('[data-wa-form]'); if (a) a.href = waHref(waText(a.closest('form'))); }, true);
-document.addEventListener('keydown', e => { const a = e.target.closest?.('[data-wa-form]'); if (a) a.href = waHref(waText(a.closest('form'))); }, true);
 document.addEventListener('submit', async e => {
 	const f = e.target;
 	if (f.matches('[data-buy]')) { if (!C.wcajax) return; e.preventDefault(); buy(f); return; }
@@ -188,7 +188,7 @@ document.addEventListener('submit', async e => {
 	if (!f.phone.value.trim() && !f.email.value.trim()) err.phone = T('Add a phone number or an email so that we can reply.'); else if (f.phone.value.trim() && (dg.length < 7 || dg.length > 15)) err.phone = T('This number looks incomplete. Add the country code if you are outside India.');
 	if (f.email.value.trim() && !/^\S+@\S+\.\S{2,}$/.test(f.email.value.trim())) err.email = T('This email address looks incomplete.');
 	bad(err); note.className = 'form-note'; note.textContent = ''; if (Object.keys(err).length) return;
-	const wa = waHref(waText(f)), done = (h, p, l) => { const b = document.createElement('div'); b.className = 'done'; b.innerHTML = `<h3 class="form-note ok" tabindex="-1">${esc(h)}</h3><p>${esc(p)}</p><p><a class="link" target="_blank" rel="noopener" href="${esc(wa)}">${esc(l)}</a></p>`; f.hidden = true; f.dataset.done = 1; f.after(b); $('h3', b).focus(); };
+	const wa = waHref(waText(f)), done = (h, p, l) => { const b = document.createElement('div'); b.className = 'done'; b.innerHTML = `<h3 class="form-note ok" tabindex="-1">${esc(h)}</h3><p>${esc(p)}</p><p><a class="link" target="_blank" rel="noopener" href="${esc(C.wa.split('?')[0])}">${esc(l)}</a></p>`; $('a', b).addEventListener('click', e => { e.preventDefault(); hit('lead'); waOpen(wa); }); f.hidden = true; f.dataset.done = 1; f.after(b); $('h3', b).focus(); };
 	if (C.static) { done(T('This is a preview, so nothing was sent.'), T('On the finished website this enquiry is saved in the admin and comes to your email. The WhatsApp message already works.'), T('Open the WhatsApp message')); return; }
 	if (C.still) { hit('form'); done(T('One step is left.'), T('Press the link below and send the message on WhatsApp. Only then does your enquiry reach us.'), T('Open the WhatsApp message')); return; } // a copy without a server says so
 	btn.disabled = true; note.textContent = T('Sending');
