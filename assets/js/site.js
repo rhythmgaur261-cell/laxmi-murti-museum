@@ -25,7 +25,7 @@ const T = (t, ...a) => a.reduce((x, v) => x.replace(/%[sd]/, v), (C.t && C.t[t])
 const say = t => { const l = $('[data-live]'); l.textContent = ''; setTimeout(() => { l.textContent = t; }, 60); };
 const hit = k => { window.lmmCount?.(k); if (C.stats && C.rest && !C.static && navigator.sendBeacon) navigator.sendBeacon(C.rest + 'hit', new Blob([JSON.stringify({ k })], { type: 'application/json' })); };
 
-/* ---------- sound: off until asked for ---------- */
+/* ---------- sound: on by itself, off when the visitor says so ---------- */
 /* one plain audio player and nothing in between: the phone keeps a long buffer, so the music cannot break up while pictures move */
 const sound = (() => {
 	const LEVEL = .75; let el, on = false, ramp, held = false;
@@ -49,20 +49,23 @@ const sound = (() => {
 	}
 	const keep = () => { if (el) set('lmm-at', el.currentTime.toFixed(1), session); };
 	async function turn(v) {
-		on = v; set('lmm-sound', v ? '1' : '0', session); paint();
+		on = v; set('lmm-sound', v ? '1' : '0'); paint();
 		if (!v) { if (el) fade(0, .7, () => { if (!on) el.pause(); }); return; }
 		try { await play(); } catch { if (el && !el.paused) return; on = false; paint(); say(T('The music could not start')); }
 	}
 	addEventListener('pagehide', keep);
 	document.addEventListener('visibilitychange', () => { if (!on || !el) return; if (document.hidden) { keep(); clearInterval(ramp); el.volume = 0; el.pause(); } else play().catch(() => {}); });
-	// after a full page load the music carries on only if this visitor had already turned it on
+	// the music is on for everyone unless this visitor has turned it off; that choice is remembered in their own browser
+	const refused = () => get('lmm-sound') === '0';
 	function resume() {
-		if (get('lmm-sound', session) !== '1' || !C.audio) return;
-		const ok = () => { on = true; paint(); }, K = ['pointerup', 'touchend', 'click', 'keydown'];
-		play().then(ok).catch(() => { // the browser wants one tap first; the button says off until music is really heard
-			const stop = () => K.forEach(k => removeEventListener(k, go)), go = e => { if (on || e.target.closest?.('[data-sound]')) { stop(); return; } play().then(() => { stop(); ok(); }).catch(() => {}); };
-			K.forEach(k => addEventListener(k, go));
-		});
+		if (refused() || !C.audio) return;
+		const K = ['pointerup', 'touchend', 'click', 'keydown'], stop = () => K.forEach(k => removeEventListener(k, go));
+		const ok = () => { stop(); if (refused()) { if (!on) { clearInterval(ramp); el.pause(); } return; } on = true; paint(); if (document.hidden) { clearInterval(ramp); el.volume = 0; el.pause(); } };
+		// browsers hold sound back until the first tap on a new site; then it starts by itself. The button says off until music is really heard
+		const go = e => { if (on || refused() || e.target.closest?.('[data-sound]')) { stop(); return; } play().then(ok).catch(() => {}); };
+		K.forEach(k => addEventListener(k, go));
+		const first = () => { if (!on && !refused() && !document.hidden) play().then(ok).catch(() => {}); };
+		document.readyState === 'complete' ? first() : addEventListener('load', first, { once: true });
 	}
 	return { turn, toggle: () => turn(!on), resume, paint, get on() { return on; }, get player() { return el; } };
 })();
