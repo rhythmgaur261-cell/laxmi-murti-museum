@@ -5,18 +5,31 @@
 @font-face{font-family:Marcellus;src:url(../fonts/marcellus-latin-ext-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+2C7-2CC,U+1E00-1E9F,U+1EF2-1EFF}
 @font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-2BA,U+2BD-2C5,U+2C7-2CC,U+1E00-1E9F,U+1EF2-1EFF}
-@font-face{font-family:"Tiro Hindi";src:url(../fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+900-97F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:"Tiro Hindi";src:url(../fonts/tiro-devanagari-hindi-devanagari-400-phone.woff2) format("woff2");font-display:swap;unicode-range:U+900-97F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
 
 /* the other scripts: fetched only on a page in that language */
-@font-face{font-family:"Hind";src:url(../fonts/hind-devanagari-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+900-97F,U+200C-200D,U+20B9,U+25CC}
-@font-face{font-family:"Hind Vadodara";src:url(../fonts/hind-vadodara-gujarati-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+A80-AFF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Hind";src:url(../fonts/hind-devanagari-400-phone.woff2) format("woff2");font-display:swap;unicode-range:U+900-97F,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Hind Vadodara";src:url(../fonts/hind-vadodara-gujarati-400-phone.woff2) format("woff2");font-display:swap;unicode-range:U+A80-AFF,U+200C-200D,U+20B9,U+25CC}
 @font-face{font-family:"Rasa";src:url(../fonts/rasa-gujarati-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+A80-AFF,U+200C-200D,U+20B9,U+25CC}
-@font-face{font-family:"Hind Siliguri";src:url(../fonts/hind-siliguri-bengali-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+964-965,U+980-9FF,U+200C-200D,U+20B9,U+25CC}
-@font-face{font-family:"Tiro Bangla";src:url(../fonts/tiro-bangla-bengali-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+964-965,U+980-9FF,U+200C-200D,U+20B9,U+25CC}
-@font-face{font-family:"Hind Madurai";src:url(../fonts/hind-madurai-tamil-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+B80-BFF,U+200C-200D,U+20B9,U+25CC}
-@font-face{font-family:"Tiro Tamil";src:url(../fonts/tiro-tamil-tamil-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+B80-BFF,U+200C-200D,U+20B9,U+25CC}
-@font-face{font-family:"Hind Guntur";src:url(../fonts/hind-guntur-telugu-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+C00-C7F,U+200C-200D,U+25CC}
-@font-face{font-family:"Tiro Telugu";src:url(../fonts/tiro-telugu-telugu-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+C00-C7F,U+200C-200D,U+25CC}
+@font-face{font-family:"Hind Siliguri";src:url(../fonts/hind-siliguri-bengali-400-phone.woff2) format("woff2");font-display:swap;unicode-range:U+964-965,U+980-9FF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Tiro Bangla";src:url(../fonts/tiro-bangla-bengali-400-phone.woff2) format("woff2");font-display:swap;unicode-range:U+964-965,U+980-9FF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Hind Madurai";src:url(../fonts/hind-madurai-tamil-400-phone.woff2) format("woff2");font-display:swap;unicode-range:U+B80-BFF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Tiro Tamil";src:url(../fonts/tiro-tamil-tamil-400-phone.woff2) format("woff2");font-display:swap;unicode-range:U+B80-BFF,U+200C-200D,U+20B9,U+25CC}
+@font-face{font-family:"Hind Guntur";src:url(../fonts/hind-guntur-telugu-400-phone.woff2) format("woff2");font-display:swap;unicode-range:U+C00-C7F,U+200C-200D,U+25CC}
+@font-face{font-family:"Tiro Telugu";src:url(../fonts/tiro-telugu-telugu-400-phone.woff2) format("woff2");font-display:swap;unicode-range:U+C00-C7F,U+200C-200D,U+25CC}
+
+/* the same letters with their fitting for ordinary desktop monitors. Phones and fine screens make no use of it and take the files above, about half the weight */
+@media(max-resolution:1.4dppx){
+	@font-face{font-family:"Tiro Hindi";src:url(../fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+900-97F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+	@font-face{font-family:"Hind";src:url(../fonts/hind-devanagari-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+900-97F,U+200C-200D,U+20B9,U+25CC}
+	@font-face{font-family:"Hind Vadodara";src:url(../fonts/hind-vadodara-gujarati-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+A80-AFF,U+200C-200D,U+20B9,U+25CC}
+	@font-face{font-family:"Hind Siliguri";src:url(../fonts/hind-siliguri-bengali-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+964-965,U+980-9FF,U+200C-200D,U+20B9,U+25CC}
+	@font-face{font-family:"Tiro Bangla";src:url(../fonts/tiro-bangla-bengali-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+964-965,U+980-9FF,U+200C-200D,U+20B9,U+25CC}
+	@font-face{font-family:"Hind Madurai";src:url(../fonts/hind-madurai-tamil-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+B80-BFF,U+200C-200D,U+20B9,U+25CC}
+	@font-face{font-family:"Tiro Tamil";src:url(../fonts/tiro-tamil-tamil-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+B80-BFF,U+200C-200D,U+20B9,U+25CC}
+	@font-face{font-family:"Hind Guntur";src:url(../fonts/hind-guntur-telugu-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+C00-C7F,U+200C-200D,U+25CC}
+	@font-face{font-family:"Tiro Telugu";src:url(../fonts/tiro-telugu-telugu-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+C00-C7F,U+200C-200D,U+25CC}
+}
 
 :root{
 	--ivory:#f5f2ea;--champagne:#e8decb;--stone:#d3cabb;--char:#262422;--char-2:#34312d;--emerald:#0f4537;--emerald-2:#0a3028;
@@ -290,6 +303,10 @@ html[lang^=ta]{--tight:.86}html[lang^=te]{--tight:.94}
 html:is([lang^=ta],[lang^=te]) :is(h1,h2,.next b,.menu-links a){overflow-wrap:anywhere}
 html[lang^=ta] .hero h1{font-size:clamp(28px,8vw,50px)}html[lang^=ta] .huge{font-size:clamp(26px,3.9vw,60px)}html[lang^=ta] .big{font-size:clamp(27px,4.2vw,64px)}
 @media(min-width:900px){html:not([lang^=en]) .hero h1{font-size:clamp(44px,min(5.7vw,10.4vh),100px)}html:not([lang^=en]) .next b{font-size:clamp(40px,5.2vw,96px)}html[lang^=ta] .hero h1{font-size:clamp(36px,min(4.5vw,8.6vh),80px)}html[lang^=ta] .next b{font-size:clamp(34px,4.2vw,76px)}}
+@media(min-width:900px){html[lang^=ta] main :is(.row-text,.making-steps) h2{font-size:clamp(25px,2.45vw,46px)}}
+@media(min-width:900px) and (max-width:1399px){html:is([lang^=ta],[lang^=te]) main .door-name{font-size:clamp(14px,1.55vw,21px)}}
+/* no Tamil or Telugu word is cut in two: the lines above are for computers, this one for phones */
+@media(max-width:699px){html[lang^=ta] main h2{font-size:clamp(29px,8vw,34px)}html[lang^=ta] .card-name{font-size:clamp(15px,4.4vw,20px)}html[lang^=te] .card-name{font-size:clamp(18px,5vw,20px)}html:is([lang^=ta],[lang^=te]) .card-text{padding-right:34px}html[lang^=ta] main .next b{font-size:clamp(20px,5.6vw,36px)}html[lang^=te] main .next b{font-size:clamp(23px,6vw,36px)}}
 
 html:not([lang^=en]) :is(.door-name,.door-text,.foot li,.room-rows a,.card-name,.pieces dd,.sheet p){overflow-wrap:anywhere}
 html:not([lang^=en]) .top-nav a{white-space:nowrap}
@@ -454,7 +471,7 @@ select{-webkit-appearance:none;appearance:none;min-height:44px;padding:8px 30px 
 .save .ico{transition:fill .3s,color .3s}
 [data-save][aria-pressed=true] .ico{fill:var(--gold);color:var(--gold-ink)}
 @media(hover:hover){.card-link:hover .pic{transform:scale(1.035)}.is-photograph .niche{display:none}}
-.none-left,.none{padding:30px 0 60px}.none{padding-inline:var(--pad)}.none .acts{margin-top:26px}
+.none-left,.none{padding:30px 0 60px}.none-left .acts{margin-top:20px}.none{padding-inline:var(--pad)}.none .acts{margin-top:26px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);row-gap:64px}.card-stage{height:clamp(300px,36vw,420px)}.card .save{top:calc(clamp(300px,36vw,420px) + 6px)}.card-name{font-size:23px}}
 @media(min-width:1100px){.grid{grid-template-columns:repeat(4,1fr);row-gap:86px}.card-stage{height:clamp(320px,29vw,540px)}.card .save{top:calc(clamp(320px,29vw,540px) + 6px)}.tabs{flex-wrap:wrap;grid-column:1/-1}
 	.shelf{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;padding-top:24px}.filters{display:contents}.picks{grid-column:2;grid-row:2;margin:14px 0 10px}.count{grid-column:1;grid-row:2}.shelf>.grid,.shelf>.none-left,.shelf>nav{grid-column:1/-1}.tabs{grid-row:1}.shelf>.grid{grid-row:3}.shelf>.none-left{grid-row:4}.shelf>nav{grid-row:5}}
@@ -556,6 +573,10 @@ details>p,details>.fold>*{padding-bottom:20px;color:var(--soft);max-width:40em}
 .to-come{display:grid;gap:18px;margin-bottom:36px}
 .frame{aspect-ratio:4/3;display:grid;place-items:center;border:1px dashed #a89b84;color:var(--soft);font-size:15px;text-align:center;padding:20px}
 .projects{padding:0 var(--pad) calc(var(--sec)*.4)}.projects .acts{margin-top:28px}.to-come+.fine{margin:-18px 0 36px}
+/* sculptures by the place they are for */
+.page-projects .place{padding-top:0;padding-bottom:calc(var(--sec)*.75)}.place h2{margin-bottom:12px}.place .lead{margin-bottom:clamp(30px,3.4vw,54px)}.place .acts{margin-top:clamp(24px,2.6vw,40px)}
+@media(min-width:900px){.place-text{display:grid;grid-template-columns:5fr 7fr;column-gap:var(--gap);align-items:end;margin-bottom:clamp(34px,3.6vw,58px)}.place h2,.place .lead{margin-bottom:0}html[lang^=ta] .place h2{font-size:clamp(30px,3vw,56px)}}
+@media(min-width:700px) and (max-width:1099px){.place .grid{grid-template-columns:repeat(4,1fr)}.place .card-stage{height:clamp(230px,32vw,340px)}.place .card .save{top:calc(clamp(230px,32vw,340px) + 6px)}.place .card-name{font-size:20px}html:is([lang^=ta],[lang^=te]) .place .card-name{font-size:16px}html:is([lang^=ta],[lang^=te]) .place .card-text{padding-right:34px}}
 .project+.project{margin-top:80px}.project h2{margin-top:20px;font-size:clamp(28px,3vw,46px)}.project p{color:var(--soft)}
 @media(min-width:900px){.to-come{grid-template-columns:1.6fr 1fr 1fr}.to-come .frame{aspect-ratio:auto;height:340px}}
 
@@ -638,7 +659,7 @@ dialog.in::backdrop{opacity:1}
 .found{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 14px;margin-top:24px}
 .found:empty{display:none}
 .found a{display:block}.found img{height:150px;width:auto;max-width:100%;object-fit:contain;object-position:bottom left}
-.found b{display:block;margin-top:8px;font:400 18px/1.25 var(--serif)}.found span{font-size:14px;color:var(--soft)}.found p{grid-column:1/-1;color:var(--soft)}
+.found b{display:block;margin-top:8px;font:400 18px/1.25 var(--serif)}.found span{font-size:14px;color:var(--soft)}.found p{grid-column:1/-1;color:var(--soft)}.found p .link{display:inline-block;color:var(--ink)}
 .viewer{position:fixed;inset:0;width:100%;height:100%;height:100dvh;margin:0;background:var(--ivory);opacity:0;transition:opacity .45s}
 .viewer.in{opacity:1}
 .viewer[data-wall=dark]{background:var(--char);color:var(--ivory)}

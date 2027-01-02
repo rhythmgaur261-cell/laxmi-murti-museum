@@ -119,15 +119,30 @@ menuB.addEventListener('click', () => menu(menuB.getAttribute('aria-expanded') !
 addEventListener('keydown', e => { if (e.key === 'Escape' && menuB.getAttribute('aria-expanded') === 'true') { menu(false); menuB.focus(); } });
 
 /* ---------- search ---------- */
-const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+/* a name is typed in many ways: Lakshmi is Laxmi, Moorti is Murti, and गरुड़ is गरुड */
+const plain = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u093c\u09bc\u0abc\u200c\u200d]/g, '').replace(/\u0901/g, '\u0902');
+const spell = w => { const t = w.replace(/x/g, 'ks').replace(/([bcdgjkpst])h/g, '$1').replace(/w/g, 'v').replace(/z/g, 'j').replace(/oo/g, 'u').replace(/ee/g, 'i').replace(/y$/, 'i').replace(/(.)\1+/g, '$1'); return t.length > 3 ? t.replace(/a$/, '') : t; };
+const slip = (a, b) => { let i = 0; while (i < a.length && a[i] === b[i]) i++; return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i); }; // one letter wrong, missing or extra
+const parts = s => plain(s).split(/[\s,.&()\/-]+/).filter(Boolean);
+/* words that say nothing about which sculpture is meant */
+const idle = new Set(parts('ji shri shree bhagwan lord god murti murtis murtiyan statue statues idol idols sculpture sculptures the of for in with and ki ke ka जी श्री भगवान मूर्ति मूर्ती मूर्तियाँ मूर्तियां प्रतिमा की के का જી શ્રી ભગવાન મૂર્તિ મૂર્તિઓ પ્રતિમા ની নি শ্রী ভগবান মূর্তি প্রতিমা சிலை சிலைகள் ஸ்ரீ విగ్రహం విగ్రహాలు శ్రీ').map(spell));
+const known = p => { if (!p.a) { const all = [p.name, p.en, p.hi, p.sku, p.text, p.tags, p.find].join(' '); p.a = plain(all); p.w = new Set(parts(all)); p.n = parts([p.name, p.en, p.hi].join(' ')).map(spell); p.f = parts(p.find || '').map(spell); } return p; };
+const among = (list, w) => [w, w.replace(/(ji|जी|જી)$/, '')].map(spell).some(s => s.length > 2 && list.some(x => x.startsWith(s) || s.length > 4 && x.length > 4 && slip(s, x)));
+/* a short word with another after it must stand there as it is: "sai baba" is not a saint */
+const fits = (p, w, i, all) => known(p) && (w.length < 4 && i < all.length - 1 ? p.w.has(w) : p.a.includes(w) || among(p.n, w) || among(p.f, w));
 {
 	const d = $('[data-search]'), q = $('#q'), out = $('[data-found]');
 	const run = async () => {
 		const t = plain(q.value.trim()); if (!t) { out.innerHTML = ''; return; }
-		const all = await index(), num = t.match(/^(?:lmm)?[\s-]*(\d{1,3})$/), words = t.split(/\s+/);
+		const all = await index(), num = t.match(/^(?:lmm)?[\s-]*(\d{1,3})$/), words = parts(t).filter(w => !idle.has(spell(w)));
 		if (plain(q.value.trim()) !== t) return;
-		const found = all.filter(p => num ? +p.sku.replace(/\D/g, '') === +num[1] : words.every(w => plain([p.name, p.en, p.hi, p.sku, p.text, p.tags].join(' ')).includes(w))).slice(0, 12);
-		out.innerHTML = found.length ? found.map(p => `<a href="${esc(p.url)}"><img src="${esc(p.img)}" width="${+p.w}" height="${+p.h}" alt=""><b>${esc(p.name)}</b><span>${esc(p.sku)}</span></a>`).join('') : '<p>' + esc(T('Nothing matches yet. Try a deity, or an LMM number such as 22.')) + '</p>';
+		const first = p => words.every(w => among(p.n, w)) ? 0 : words.every(w => among(p.n, w) || among(p.f, w)) ? 1 : 2; // the sculpture itself before one that only mentions the name
+		const found = all.filter(p => num ? +p.sku.replace(/\D/g, '') === +num[1] : words.every((w, i) => fits(p, w, i, words)));
+		const seen = {}, nth = new Map(found.map(p => { const k = p.tags.split(' ')[0]; return [p, seen[k] = (seen[k] || 0) + 1]; })); // "murti" alone shows one of each deity first
+		if (!num) found.sort((a, b) => words.length ? first(a) - first(b) : nth.get(a) - nth.get(b));
+		const link = (u, w, more = '') => `<p><a class="link" href="${esc(u)}"${more}>${esc(T(w))}</a></p>`;
+		out.innerHTML = found.length ? found.slice(0, 12).map(p => `<a href="${esc(p.url)}"><img src="${esc(p.img)}" width="${+p.w}" height="${+p.h}" alt=""><b>${esc(p.name)}</b><span>${esc(p.sku)}</span></a>`).join('') + (found.length > 12 ? link((C.home || '/') + 'collections/', 'View the collections') : '')
+			: '<p>' + esc(T('Nothing matches yet. Try a deity, or an LMM number such as 22.')) + '</p>' + link(waHref('Namaste, I am looking for: ' + q.value.trim()), 'Ask on WhatsApp', ' target="_blank" rel="noopener" data-hit="whatsapp"');
 	};
 	let tm; q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(run, 140); });
 	$('[data-search-form]').addEventListener('submit', e => { if (C.static || C.still) { e.preventDefault(); run(); return; } e.preventDefault(); const u = new URL(e.target.action); u.searchParams.set('s', q.value); u.searchParams.set('post_type', 'product'); go(u.href); shut(d); });
@@ -226,7 +241,7 @@ let ctx, off = [];
 const once = (el, start = 'top 86%') => ({ trigger: el, start, once: true });
 /* the page we are on is marked in the top menu, the full menu and the bar on phones */
 function mark() {
-	const rest = C.static ? (now === 'home' ? '' : now) : location.href.split('#')[0].slice((C.home || '').length); // the links to the other languages lead to this same page
+	const rest = C.static ? (now === 'home' ? '' : now) : $('#main').hasAttribute('data-lost') ? '' : location.href.split('#')[0].slice((C.home || '').length); // the links to the other languages lead to this same page
 	$$('a[data-lang]').forEach(a => { const l = a.dataset.lang; a.href = C.static ? '#' + (l === 'en' ? rest || 'home' : l + '/' + rest) : (C.root || '/') + (l === 'en' ? '' : l + '/') + rest; });
  const here = $('#main').dataset.nav; $$('.top-nav a,.dock a,.menu-links a').forEach(a => { if (here && a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
 function enter(first) {
@@ -346,7 +361,7 @@ function fold(d) {
 
 /* filters answer at once when the whole collection is on the page */
 function shelf(sec) {
-	const grid = $('[data-grid]', sec), cards = $$('.card', grid), tabs = $$('[data-filter=deity]', sec), fin = $('[data-filter=finish]', sec), sort = $('[data-sort]', sec), S = { deity: '', finish: fin ? fin.value : '', sort: sort ? sort.value : 'menu_order' };
+	const grid = $('[data-grid]', sec), none = $('[data-none]', sec), cards = $$('.card', grid), tabs = $$('[data-filter=deity]', sec), fin = $('[data-filter=finish]', sec), sort = $('[data-sort]', sec), S = { deity: '', finish: fin ? fin.value : '', sort: sort ? sort.value : 'menu_order' };
 	const asked = C.still && new URLSearchParams(location.search);
 	S.deity = tabs.find(t => t.getAttribute('aria-current') === 'true')?.dataset.value || '';
 	if (sec.dataset.all !== '1' || S.deity || S.finish) { $$('select', sec).forEach(x => x.addEventListener('change', () => { const u = new URL(x.form.action, location.href); if (S.deity) u.searchParams.set('deity', S.deity); new FormData(x.form).forEach((v, k) => v && u.searchParams.set(k, v)); C.static ? 0 : go(u.href); })); return; }
@@ -357,7 +372,8 @@ function shelf(sec) {
 		cards.forEach(c => { const ok = (!S.deity || c.dataset.deity === S.deity) && (!S.finish || c.dataset.finish === S.finish); c.hidden = !ok; n += ok; });
 		cards.sort(by[S.sort]).forEach(c => grid.append(c));
 		tabs.forEach(t => { t.setAttribute('aria-current', t.dataset.value === S.deity); const k = cards.filter(c => (!t.dataset.value || c.dataset.deity === t.dataset.value) && (!S.finish || c.dataset.finish === S.finish)).length; $('sup', t).textContent = k; });
-		$('[data-count]', sec).textContent = n === 1 ? T('%d piece', 1) : T('%d pieces', n); $('[data-none]', sec).hidden = !!n;
+		$('[data-count]', sec).textContent = n === 1 ? T('%d piece', 1) : T('%d pieces', n); none.hidden = !!n;
+		if (!n) none.innerHTML = `<p class="lead">${esc(none.dataset.none)}</p><p class="acts"><a class="link" target="_blank" rel="noopener" data-hit="whatsapp" href="${esc(waHref('Namaste, I am looking for: ' + [S.deity, S.finish].filter(Boolean).join(', ').replace(/-/g, ' ')))}">${esc(T('Ask on WhatsApp'))}</a></p>`;
 		if (st) Flip.from(st, { duration: .85, ease: 'expo.inOut', absoluteOnLeave: true, nested: true, onEnter: e => gsap.fromTo(e, { opacity: 0 }, { opacity: 1, duration: .7, delay: .25, ease: 'power1.out' }), onLeave: e => gsap.to(e, { opacity: 0, duration: .25, ease: 'none' }), onComplete: () => { gsap.set(cards, { clearProps: 'all' }); cards.forEach(c => { c.hidden = c.hidden; }); ScrollTrigger.refresh(); } });
 		if (!C.static) { const u = new URL(location.href); ['deity', 'finish'].forEach(k => S[k] ? u.searchParams.set(k, S[k]) : u.searchParams.delete(k)); history.replaceState(history.state, '', u); }
 	};
@@ -450,6 +466,9 @@ document.addEventListener('pointerover', soon, { passive: true }); document.addE
 
 /* the top bar steps aside while reading down */
 let y0 = 0; addEventListener('scroll', () => { const y = scrollY, t = $('.top'); t.classList.toggle('line', y > 8); if (Math.abs(y - y0) > 6) { t.classList.toggle('away', y > y0 && y > innerHeight * .6 && menuB.getAttribute('aria-expanded') !== 'true'); y0 = y; } }, { passive: true });
+
+/* the year at the foot of the page looks after itself */
+$$('[data-year]').forEach(e => { e.textContent = Math.max(+e.textContent, new Date().getFullYear()); });
 
 /* ---------- begin ---------- */
 (async () => {
